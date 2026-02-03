@@ -1,0 +1,13 @@
+{
+  "name": "login-with-lightning-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo app for login-with-lightning",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.0",
+    "login-with-lightning": "file:.."
+  }
+}

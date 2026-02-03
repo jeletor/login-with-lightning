@@ -1,0 +1,290 @@
+/* login-with-lightning widget styles */
+
+.lwl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.lwl-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.lwl-btn:active {
+  transform: translateY(0);
+}
+
+/* Dark theme (default) */
+.lwl-btn--dark {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #f5a623;
+}
+
+.lwl-btn--dark:hover {
+  background: linear-gradient(135deg, #222244 0%, #1a2740 100%);
+}
+
+/* Light theme */
+.lwl-btn--light {
+  background: linear-gradient(135deg, #fff8e1 0%, #fff3cd 100%);
+  color: #1a1a2e;
+  border: 1px solid #f5a623;
+}
+
+.lwl-btn--light:hover {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffe8a1 100%);
+}
+
+/* Modal overlay */
+.lwl-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  animation: lwl-fadeIn 0.2s ease;
+}
+
+@keyframes lwl-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Modal dialog */
+.lwl-modal {
+  background: #1a1a2e;
+  color: #e0e0e0;
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 380px;
+  width: 90vw;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: lwl-slideUp 0.3s ease;
+}
+
+.lwl-modal--light {
+  background: #ffffff;
+  color: #1a1a2e;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes lwl-slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Close button */
+.lwl-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+  border-radius: 4px;
+  transition: color 0.2s;
+}
+
+.lwl-close:hover {
+  color: #fff;
+}
+
+.lwl-modal--light .lwl-close:hover {
+  color: #1a1a2e;
+}
+
+/* Title */
+.lwl-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.lwl-subtitle {
+  font-size: 14px;
+  color: #888;
+  margin: 0 0 24px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* QR container */
+.lwl-qr-wrap {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.lwl-qr-wrap svg,
+.lwl-qr-wrap canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Deep link (mobile) */
+.lwl-deeplink {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 20px;
+  background: #f5a623;
+  color: #1a1a2e;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: background 0.2s;
+}
+
+.lwl-deeplink:hover {
+  background: #e6951e;
+}
+
+/* Spinner */
+.lwl-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #888;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.lwl-spinner-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f5a623;
+  animation: lwl-pulse 1.2s ease-in-out infinite;
+}
+
+.lwl-spinner-dot:nth-child(2) { animation-delay: 0.2s; }
+.lwl-spinner-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes lwl-pulse {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Success state */
+.lwl-success {
+  padding: 20px 0;
+}
+
+.lwl-checkmark {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #27ae60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lwl-popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes lwl-popIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.lwl-checkmark svg {
+  width: 32px;
+  height: 32px;
+  stroke: white;
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lwl-checkmark svg path {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: lwl-draw 0.5s 0.3s forwards;
+}
+
+@keyframes lwl-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.lwl-success-text {
+  font-size: 18px;
+  font-weight: 700;
+  color: #27ae60;
+  margin-bottom: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.lwl-pubkey {
+  font-size: 12px;
+  color: #888;
+  word-break: break-all;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+.lwl-modal--light .lwl-pubkey {
+  background: rgba(0,0,0,0.05);
+}
+
+/* Error state */
+.lwl-error {
+  padding: 20px 0;
+}
+
+.lwl-error-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.lwl-error-text {
+  font-size: 14px;
+  color: #e74c3c;
+  margin-bottom: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.lwl-retry-btn {
+  padding: 8px 20px;
+  background: #f5a623;
+  color: #1a1a2e;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: background 0.2s;
+}
+
+.lwl-retry-btn:hover {
+  background: #e6951e;
+}

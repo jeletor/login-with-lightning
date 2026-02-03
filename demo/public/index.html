@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login with Lightning ⚡ — Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a1a;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .header {
+      text-align: center;
+      padding: 60px 20px 40px;
+    }
+
+    .header h1 {
+      font-size: 2.5em;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #f5a623, #f7dc6f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header p {
+      color: #888;
+      font-size: 1.1em;
+      max-width: 500px;
+    }
+
+    .demo-card {
+      background: #12122a;
+      border: 1px solid #222;
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .demo-card h2 {
+      font-size: 1.3em;
+      margin-bottom: 8px;
+      color: #f5a623;
+    }
+
+    .demo-card p {
+      color: #888;
+      font-size: 0.9em;
+      margin-bottom: 24px;
+    }
+
+    #login-container {
+      display: flex;
+      justify-content: center;
+    }
+
+    .user-info {
+      display: none;
+      background: #1a2e1a;
+      border: 1px solid #2d5a2d;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .user-info.visible {
+      display: block;
+    }
+
+    .user-info h3 {
+      color: #27ae60;
+      margin-bottom: 12px;
+      font-size: 1em;
+    }
+
+    .user-info .field {
+      margin-bottom: 8px;
+      font-size: 0.85em;
+    }
+
+    .user-info .label {
+      color: #888;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .user-info .value {
+      color: #e0e0e0;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      word-break: break-all;
+      font-size: 0.85em;
+    }
+
+    .user-info .message {
+      color: #27ae60;
+      font-weight: 600;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #2d5a2d;
+    }
+
+    .logout-btn {
+      margin-top: 16px;
+      padding: 8px 20px;
+      background: transparent;
+      border: 1px solid #e74c3c;
+      color: #e74c3c;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85em;
+      transition: all 0.2s;
+    }
+
+    .logout-btn:hover {
+      background: #e74c3c;
+      color: white;
+    }
+
+    .themes-row {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      padding: 0 20px;
+    }
+
+    .theme-card {
+      background: #12122a;
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      min-width: 200px;
+    }
+
+    .theme-card h3 {
+      font-size: 0.9em;
+      color: #888;
+      margin-bottom: 16px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #555;
+      font-size: 0.85em;
+    }
+
+    .footer a {
+      color: #f5a623;
+      text-decoration: none;
+    }
+
+    .code-block {
+      background: #0a0a1a;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 20px 0;
+      text-align: left;
+      overflow-x: auto;
+    }
+
+    .code-block code {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.8em;
+      color: #a8d8a8;
+      white-space: pre;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Login with Lightning ⚡</h1>
+    <p>Passwordless authentication using the Lightning Network. No emails, no passwords — just scan and go.</p>
+  </div>
+
+  <!-- Main demo card -->
+  <div class="demo-card">
+    <h2>Try it out</h2>
+    <p>Click the button, then scan the QR code with any Lightning wallet that supports LNURL-auth.</p>
+
+    <div id="login-container"></div>
+
+    <div id="user-info" class="user-info">
+      <h3>✅ Authenticated</h3>
+      <div class="field">
+        <span class="label">Public Key</span>
+        <span class="value" id="user-pubkey"></span>
+      </div>
+      <div class="field">
+        <span class="label">Session Expires</span>
+        <span class="value" id="user-exp"></span>
+      </div>
+      <div class="message" id="user-message"></div>
+      <button class="logout-btn" id="logout-btn">Logout</button>
+    </div>
+  </div>
+
+  <!-- Theme variants -->
+  <div class="themes-row">
+    <div class="theme-card">
+      <h3>Dark Theme (Default)</h3>
+      <div id="theme-dark"></div>
+    </div>
+    <div class="theme-card" style="background: #f5f5f5; border-color: #ddd;">
+      <h3 style="color: #666;">Light Theme</h3>
+      <div id="theme-light"></div>
+    </div>
+  </div>
+
+  <!-- Code example -->
+  <div class="demo-card" style="max-width: 600px;">
+    <h2>Quick Start</h2>
+    <div class="code-block">
+      <code>&lt;!-- Include the widget --&gt;
+&lt;script src="/lwl/widget.js"&gt;&lt;/script&gt;
+
+&lt;!-- Mount it --&gt;
+&lt;div id="login"&gt;&lt;/div&gt;
+&lt;script&gt;
+  LightningLoginWidget.create('#login', {
+    endpoint: '/auth/lightning',
+    onSuccess: (token, pubkey) =&gt; {
+      console.log('Logged in!', pubkey);
+    }
+  });
+&lt;/script&gt;</code>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Built with <a href="https://github.com/jeletor/lightning-agent">lightning-agent</a> • MIT License</p>
+  </div>
+
+  <!-- Load the widget -->
+  <script src="/lwl/widget.js"></script>
+  <script>
+    // Main login widget
+    const mainWidget = LightningLoginWidget.create('#login-container', {
+      endpoint: '/auth/lightning',
+      theme: 'dark',
+      onSuccess: async (token, pubkey) => {
+        // Fetch protected data
+        try {
+          const res = await fetch('/api/me', {
+            headers: { 'Authorization': 'Bearer ' + token }
+          });
+          const data = await res.json();
+
+          document.getElementById('user-pubkey').textContent = data.pubkey;
+          document.getElementById('user-exp').textContent = new Date(data.exp * 1000).toLocaleString();
+          document.getElementById('user-message').textContent = data.message;
+          document.getElementById('user-info').classList.add('visible');
+        } catch (err) {
+          console.error('Failed to fetch user data:', err);
+        }
+      },
+      onError: (err) => {
+        console.error('Auth error:', err);
+      }
+    });
+
+    // Logout button
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      mainWidget.logout();
+      document.getElementById('user-info').classList.remove('visible');
+    });
+
+    // Theme demos (non-functional, just visual)
+    new LightningLoginWidget({
+      endpoint: '/auth/lightning',
+      theme: 'dark',
+      buttonText: 'Login with Lightning ⚡'
+    }).mount('#theme-dark');
+
+    new LightningLoginWidget({
+      endpoint: '/auth/lightning',
+      theme: 'light',
+      buttonText: 'Login with Lightning ⚡'
+    }).mount('#theme-light');
+  </script>
+
+</body>
+</html>

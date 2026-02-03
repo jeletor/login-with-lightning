@@ -1,0 +1,57 @@
+{
+  "name": "login-with-lightning",
+  "version": "1.0.0",
+  "description": "Drop-in Lightning Login widget — add passwordless LNURL-auth to any website in minutes.",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./server": "./src/server/index.js",
+    "./client": "./src/client/index.js",
+    "./client/widget.js": "./src/client/widget.js",
+    "./client/widget.css": "./src/client/widget.css",
+    "./client/react": "./src/client/react.jsx"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "demo": "cd demo && node server.js"
+  },
+  "keywords": [
+    "lightning",
+    "bitcoin",
+    "lnurl",
+    "lnurl-auth",
+    "login",
+    "auth",
+    "passwordless",
+    "widget",
+    "qrcode",
+    "express",
+    "middleware"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeletor/login-with-lightning.git"
+  },
+  "homepage": "https://github.com/jeletor/login-with-lightning#readme",
+  "bugs": {
+    "url": "https://github.com/jeletor/login-with-lightning/issues"
+  },
+  "author": "Jeletor",
+  "license": "MIT",
+  "dependencies": {
+    "jsonwebtoken": "^9.0.0",
+    "lightning-agent": "^0.3.0"
+  },
+  "peerDependencies": {
+    "express": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    }
+  }
+}
