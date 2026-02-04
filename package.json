@@ -1,6 +1,6 @@
 {
   "name": "login-with-lightning",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Drop-in Lightning Login widget — add passwordless LNURL-auth to any website in minutes.",
   "main": "src/index.js",
   "exports": {
