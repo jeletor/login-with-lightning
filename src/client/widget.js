@@ -924,17 +924,12 @@
     const overlay = document.createElement('div');
     overlay.className = 'lwl-overlay';
 
-    const mobileLink = isMobile()
-      ? `<a href="${qrData}" class="lwl-deeplink">Open Wallet</a>`
-      : '';
-
     overlay.innerHTML = `
       <div class="lwl-modal${themeClass}">
         <button class="lwl-close">&times;</button>
-        <h2 class="lwl-title">${this.title}</h2>
-        <p class="lwl-subtitle">${this.subtitle}</p>
+        <h2 class="lwl-title"></h2>
+        <p class="lwl-subtitle"></p>
         <div class="lwl-qr-wrap">${qrSVG}</div>
-        ${mobileLink}
         <div class="lwl-spinner">
           <span class="lwl-spinner-dot"></span>
           <span class="lwl-spinner-dot"></span>
@@ -943,6 +938,20 @@
         </div>
       </div>
     `;
+
+    // Set dynamic text safely via textContent to prevent XSS
+    overlay.querySelector('.lwl-title').textContent = this.title;
+    overlay.querySelector('.lwl-subtitle').textContent = this.subtitle;
+
+    // Add mobile deep link safely
+    if (isMobile()) {
+      const link = document.createElement('a');
+      link.href = qrData;
+      link.className = 'lwl-deeplink';
+      link.textContent = 'Open Wallet';
+      const qrWrap = overlay.querySelector('.lwl-qr-wrap');
+      qrWrap.parentNode.insertBefore(link, qrWrap.nextSibling);
+    }
 
     // Event: close button
     overlay.querySelector('.lwl-close').addEventListener('click', () => {
@@ -989,8 +998,10 @@
         <svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg>
       </div>
       <div class="lwl-success-text">Authenticated!</div>
-      <div class="lwl-pubkey">${pubkey}</div>
+      <div class="lwl-pubkey"></div>
     `;
+    // Set pubkey safely via textContent to prevent XSS
+    successDiv.querySelector('.lwl-pubkey').textContent = pubkey;
     modal.appendChild(successDiv);
 
     // Auto-close after 2 seconds
@@ -1009,11 +1020,13 @@
         <button class="lwl-close">&times;</button>
         <div class="lwl-error">
           <div class="lwl-error-icon">⚠️</div>
-          <div class="lwl-error-text">${message}</div>
+          <div class="lwl-error-text"></div>
           <button class="lwl-retry-btn">Try Again</button>
         </div>
       </div>
     `;
+    // Set error message safely via textContent to prevent XSS
+    overlay.querySelector('.lwl-error-text').textContent = message;
 
     overlay.querySelector('.lwl-close').addEventListener('click', () => {
       this.closeModal();
