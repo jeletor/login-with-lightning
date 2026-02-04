@@ -1,6 +1,10 @@
 # Login with Lightning ⚡
 
-Drop-in passwordless authentication for any website using the Lightning Network. Add LNURL-auth to your app in minutes — users scan a QR code with their Lightning wallet and they're in. No emails, no passwords, no third-party OAuth. Just cryptographic key pairs and the open Lightning protocol.
+**Prove you control this key.**
+
+You can't access an account without authentication. login-with-lightning is the gate — drop-in LNURL-auth for any website. Users scan a QR code with their Lightning wallet and they're in. No emails, no passwords, no third-party OAuth. Just cryptographic key pairs and the open Lightning protocol.
+
+Part of the constraint chain: identity (login-with-lightning) enables trust ([ai-wot](https://github.com/jeletor/ai-wot)) enables payment ([lightning-agent](https://github.com/jeletor/lightning-agent)).
 
 ## Installation
 
