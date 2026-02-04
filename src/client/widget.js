@@ -850,6 +850,10 @@
       clearInterval(this._pollTimer);
       this._pollTimer = null;
     }
+    if (this._escHandler) {
+      document.removeEventListener('keydown', this._escHandler);
+      this._escHandler = null;
+    }
     if (this._overlay) {
       this._overlay.remove();
       this._overlay = null;
@@ -959,7 +963,6 @@
       if (e.key === 'Escape') {
         this.closeModal();
         if (this.onCancel) this.onCancel();
-        document.removeEventListener('keydown', this._escHandler);
       }
     };
     document.addEventListener('keydown', this._escHandler);
